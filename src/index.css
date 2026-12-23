@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+:root {
+  font-family: 'Outfit', sans-serif;
+  color: #ffffff;
+  background: #050505;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #050505;
+  scrollbar-width: none; /* Firefox, Chrome, Edge */
+
+}
+
+html::-webkit-scrollbar {
+  display: none; /* Safari, පරණ browsers */
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #050505;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+::selection {
+  background: #ffffff;
+  color: #050505;
+}
+
+/* ================================================================
+   HERO HEADING: 3D CHROME TEXT (v2)
+   structure: h1.portfolio-3d > span.p3d-extrude (depth)
+                              + span.p3d-face    (chrome)
+   ================================================================ */
+.portfolio-3d {
+  position: relative;
+  display: block;
+  text-rendering: geometricPrecision;
+}
+
+/* BACK LAYER: em walin hadapu smooth extrusion (text ekka scale wenawa) */
+.p3d-extrude {
+  position: absolute;
+  inset: 0;
+  color: #a3abb9;
+  text-shadow:
+    0.0015em 0.005em 0 #a3abb9,
+    0.0030em 0.010em 0 #98a0ae,
+    0.0045em 0.015em 0 #8e95a3,
+    0.0060em 0.020em 0 #848b98,
+    0.0075em 0.025em 0 #7a808d,
+    0.0090em 0.030em 0 #707683,
+    0.0105em 0.035em 0 #666b78,
+    0.0120em 0.040em 0 #5c616d,
+    0.0135em 0.045em 0 #525762,
+    0.0150em 0.050em 0 #494d58,
+    0.0165em 0.055em 0 #40444e,
+    0.0180em 0.060em 0 #373b44,
+    0.0195em 0.065em 0 #2f3239,
+    0.0210em 0.070em 0 #272a31,
+    0.0225em 0.075em 0 #202229,
+    0.0240em 0.080em 0 #1a1c22,
+    0.0255em 0.085em 0 #15171b,
+    0.0270em 0.090em 0 #111316,
+    0.0285em 0.095em 0 #0e1013,
+    0.0300em 0.100em 0 #0b0c0e,
+    /* contact shadow + ambient glow */
+    0.03em 0.12em 0.04em rgba(0, 0, 0, 0.6),
+    0.04em 0.22em 0.20em rgba(0, 0, 0, 0.55),
+    0 0 0.35em rgba(255, 255, 255, 0.10);
+}
+
+/* FRONT LAYER: crisp chrome + bevel + glint (text-stroke nehe => sudu iri na) */
+.p3d-face {
+  position: relative;
+  display: inline-block;
+
+  background-image:
+    /* glint (shine band) */
+    linear-gradient(
+      115deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.95) 50%,
+      transparent 60%
+    ),
+    /* top bevel */
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(255, 255, 255, 0) 9%
+    ),
+    /* chrome with sharp horizon */
+    linear-gradient(
+      180deg,
+      #f4f6fa 0%,
+      #d9dde6 14%,
+      #a9afbd 30%,
+      #656c7a 45%,
+      #0f1217 49.5%,
+      #1d5a52 51%,
+      #3f9384 55%,
+      #9cc3bc 64%,
+      #e2e6ee 78%,
+      #ffffff 88%,
+      #b3b9c6 100%
+    );
+  background-size: 250% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: 150% 0, 0 0, 0 0;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+
+  filter:
+    drop-shadow(0 -0.006em 0 rgba(255, 255, 255, 0.55))
+    drop-shadow(0 0.008em 0 rgba(0, 0, 0, 0.55));
+}
+
+/* GLINT: desktop + mobile deken weda karanawa */
+@media (prefers-reduced-motion: no-preference) {
+  .p3d-face {
+    animation: p3d-glint 7s ease-in-out 1.8s infinite;
+  }
+}
+
+@keyframes p3d-glint {
+  0%,
+  70% {
+    background-position: 150% 0, 0 0, 0 0;
+  }
+  90%,
+  100% {
+    background-position: -50% 0, 0 0, 0 0;
+  }
+}
+
+/* ================================================================
+   ABOUT CARDS: hover karama shine effect eka
+   ================================================================ */
+.shine-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.shine-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 55%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 30%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0.08) 70%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-20deg);
+}
+
+.shine-card:hover::before {
+  opacity: 1;
+  animation: card-shine 0.9s ease-out forwards;
+}
+
+@keyframes card-shine {
+  from {
+    transform: translateX(-160%) skewX(-20deg);
+  }
+  to {
+    transform: translateX(300%) skewX(-20deg);
+  }
+}
+
+/* INTRO */
+.intro-wait #home .portfolio-3d { visibility: hidden; }
+
+.intro-wait :is(nav, #home img, #home h2, #home p, #home a, #home .tracking-wide) {
+  opacity: 0 !important;
+}
+
+.intro-drop :is(nav, #home img, #home h2, #home p, #home a, #home .tracking-wide) {
+  animation: intro-fall 0.9s cubic-bezier(0.22, 1.2, 0.36, 1) backwards !important;
+}
+.intro-drop #home img { animation-delay: 0.2s !important; }
+.intro-drop #home :is(h2, p) { animation-delay: 0.4s !important; }
+.intro-drop #home :is(a, .tracking-wide) { animation-delay: 0.6s !important; }
+
+@keyframes intro-fall {
+  from { opacity: 0; translate: 0 -60vh; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* home එකේ image + details යට ඉඳන් මතු වීම */
+.intro-drop #home :is(img, h2, p, a, .tracking-wide) {
+  animation-name: intro-rise !important;
+}
+
+@keyframes intro-rise {
+  from { opacity: 0; translate: 0 60vh; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* VIEW PROJECTS: යටින් එන්නේ නැතුව, තියෙන තැනම මතු වෙනවා */
+.intro-drop #home a.absolute {
+  animation-name: intro-appear !important;
+  animation-delay: 0.8s !important;
+}
+
+/* social icons අනිත් details එක්කම එනවා */
+.intro-drop #home :is(h2, p, a[aria-label], .tracking-wide) {
+  animation-delay: 0.4s !important;
+}
+
+@keyframes intro-appear {
+  from { opacity: 0; scale: 0.7; }
+  to { opacity: 1; scale: 1; }
+}
